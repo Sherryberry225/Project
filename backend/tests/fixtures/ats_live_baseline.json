@@ -1,0 +1,20 @@
+[
+  {
+    "name": "workday_nav_canada",
+    "url": "https://navcanada.wd10.myworkdayjobs.com/en-US/NAV_Careers",
+    "adapter": "workday",
+    "min_links": 1
+  },
+  {
+    "name": "taleo_grant_thornton",
+    "url": "https://phh.tbe.taleo.net/phh01/ats/careers/v2/jobSearch?cws=57&org=GRANTTHORNTON",
+    "adapter": "taleo",
+    "min_links": 1
+  },
+  {
+    "name": "greenhouse_d2l",
+    "url": "https://boards.greenhouse.io/embed/job_board?for=d2l",
+    "adapter": "greenhouse",
+    "min_links": 10
+  }
+]

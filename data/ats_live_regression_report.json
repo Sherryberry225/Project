@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-02-26T19:21:01.869898+00:00",
+  "total": 3,
+  "passed": 3,
+  "results": [
+    {
+      "name": "workday_nav_canada",
+      "url": "https://navcanada.wd10.myworkdayjobs.com/en-US/NAV_Careers",
+      "expected_adapter": "workday",
+      "actual_adapter": "workday",
+      "links_count": 20,
+      "min_links": 1,
+      "used_browser": true,
+      "pages_scanned": 1,
+      "ok": true
+    },
+    {
+      "name": "taleo_grant_thornton",
+      "url": "https://phh.tbe.taleo.net/phh01/ats/careers/v2/jobSearch?cws=57&org=GRANTTHORNTON",
+      "expected_adapter": "taleo",
+      "actual_adapter": "taleo",
+      "links_count": 1,
+      "min_links": 1,
+      "used_browser": false,
+      "pages_scanned": 1,
+      "ok": true
+    },
+    {
+      "name": "greenhouse_d2l",
+      "url": "https://boards.greenhouse.io/embed/job_board?for=d2l",
+      "expected_adapter": "greenhouse",
+      "actual_adapter": "greenhouse",
+      "links_count": 35,
+      "min_links": 10,
+      "used_browser": false,
+      "pages_scanned": 1,
+      "ok": true
+    }
+  ]
+}

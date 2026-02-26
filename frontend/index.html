@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WJHA Dashboard</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Winnipeg Job Hunter AI</h1>
+      <p>Scan company sites, Indeed, and LinkedIn. Score matches and track applications.</p>
+    </section>
+
+    <section class="panel controls">
+      <div class="row">
+        <label>Resume (PDF/DOCX/TXT)</label>
+        <input id="resumeFile" type="file" accept=".pdf,.docx,.txt" />
+      </div>
+      <div class="row split">
+        <div>
+          <label>City</label>
+          <input id="city" type="text" value="Winnipeg" />
+        </div>
+        <div>
+          <label>Days</label>
+          <select id="days">
+            <option value="1">Today</option>
+            <option value="3" selected>Last 3 days</option>
+            <option value="7">Last 7 days</option>
+          </select>
+        </div>
+        <div>
+          <label>Mode</label>
+          <select id="mode">
+            <option value="company_only">Company Only</option>
+            <option value="company_plus_indeed">Company + Indeed</option>
+            <option value="all_sources" selected>All Sources</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <label>Keywords (comma separated)</label>
+        <input id="keywords" type="text" value="data analyst,business analyst,bi analyst" />
+      </div>
+      <div class="row actions">
+        <button id="runBtn" class="primary">Find Jobs</button>
+        <button id="csvBtn" class="secondary">Export CSV</button>
+      </div>
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress"></div>
+      </div>
+      <p id="statusText" class="status">Idle</p>
+    </section>
+
+    <section class="panel filters">
+      <div class="chips" id="sourceChips">
+        <button data-source="all" class="chip active">All</button>
+        <button data-source="company_site" class="chip">Company</button>
+        <button data-source="indeed" class="chip">Indeed</button>
+        <button data-source="linkedin" class="chip">LinkedIn</button>
+      </div>
+      <div class="row split">
+        <div>
+          <label>Sort By</label>
+          <select id="sortBy">
+            <option value="score" selected>Score</option>
+            <option value="date">Date</option>
+          </select>
+        </div>
+        <div>
+          <label>Min Score</label>
+          <select id="minScore">
+            <option value="40" selected>40+</option>
+            <option value="60">60+</option>
+            <option value="80">80+</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="discoveryPanel">
+      <div class="row actions">
+        <strong>Discovery</strong>
+        <button id="refreshDiscoveryBtn" class="secondary">Refresh Discovery</button>
+      </div>
+      <div id="discoverySummary" class="summary">No discovery data yet.</div>
+      <ul id="discoveryList" class="list"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="summary" id="summary"></div>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

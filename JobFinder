@@ -1,0 +1,67 @@
+# WJHA Implementation Backlog (Company Sites + Indeed + LinkedIn)
+
+## Current Status
+- [x] Backend starter scaffold created (FastAPI + source pipeline skeleton)
+- [x] Multi-source mode support added (`company_only`, `company_plus_indeed`, `all_sources`)
+- [x] Source toggles added in config (`company_site`, `indeed`, `linkedin`)
+- [x] Canonical dedup key and normalized job schema added
+- [x] Runtime validation completed with local venv Python
+
+## Phase 1: Foundation
+- [x] Confirm PRD update: aggregator policy now includes Indeed and LinkedIn
+- [x] Finalize config schema in `config/config.yaml`
+- [x] Add environment variable support for secrets and runtime settings
+- [x] Add structured logging format and request correlation id
+
+## Phase 2: Source Adapters
+- [x] Implement real `CompanySiteScraper` with Playwright/Crawl4AI
+- [x] Implement real `IndeedScraper` parser flow (search + details)
+- [x] Implement real `LinkedInScraper` parser flow (search + details)
+- [x] Add per-source timeouts, retries, and graceful fallback behavior
+- [x] Add rate limiting by source + jitter/backoff policy
+
+## Phase 3: Normalization and Dedup
+- [x] Normalize title/company/location formatting before dedup
+- [x] Add similarity fallback dedup (same role, different source URLs)
+- [x] Keep one canonical posting + store alternate links
+- [x] Persist seen job hashes for incremental scans
+
+## Phase 4: Resume + AI Scoring
+- [x] Add resume upload endpoint (PDF/DOCX)
+- [x] Parse resume text in memory only (no disk writes)
+- [x] Add keyword pre-filter before LLM calls
+- [x] Implement Anthropic structured JSON scoring response
+- [x] Enforce thresholds (`display_min=40`, `push_min=80`)
+
+## Phase 5: Dashboard
+- [x] Build scan form (city, keywords, time window, mode)
+- [x] Add source filter chips (Company / Indeed / LinkedIn)
+- [x] Implement real-time progress updates during scan
+- [x] Add merged job card UI with source tags and outbound links
+- [x] Add sort/filter/export CSV actions
+
+## Phase 6: Telegram
+- [x] Add bot config and webhook/polling runner
+- [x] Push only strong matches (>=80)
+- [x] Deduplicate pushes by canonical job key
+- [x] Implement `Mark as Applied` callback and local status sync
+- [x] Add daily summary metrics message
+
+## Phase 7: Reliability and Ops
+- [x] Add fail-count tracking and temporary source/site skip list
+- [x] Add scrape success-rate and latency metrics
+- [x] Add Docker Compose for one-command startup
+- [x] Update README with runbook and troubleshooting
+
+## Phase 8: Testing
+- [x] Unit tests for parsers, normalization, dedup, filters
+- [x] Integration tests for multi-source pipeline behavior
+- [x] Regression tests for `company_only` mode parity
+- [x] Performance test against target runtime budget
+
+## Acceptance Gates
+- [x] Multi-source scan returns normalized unified output
+- [x] Duplicate jobs from different sources are merged
+- [x] Strong matches push once to Telegram
+- [x] End-to-end run is within target time budget
+- [x] No resume file persisted to disk

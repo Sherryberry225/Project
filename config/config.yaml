@@ -1,0 +1,91 @@
+sources:
+  company_site:
+    enabled: true
+    min_delay: 1
+    max_delay: 3
+    timeout: 20
+    retries: 1
+    max_results: 30
+  indeed:
+    enabled: true
+    min_delay: 1
+    max_delay: 2
+    timeout: 15
+    retries: 1
+    max_results: 25
+  linkedin:
+    enabled: true
+    min_delay: 1
+    max_delay: 2
+    timeout: 15
+    retries: 1
+    max_results: 25
+
+search_queries:
+  company_site:
+    - 'site:*.ca/careers "Winnipeg" "data analyst"'
+  indeed:
+    - 'site:indeed.com "Winnipeg" "data analyst"'
+  linkedin:
+    - 'site:linkedin.com/jobs "Winnipeg" "data analyst"'
+
+companies:
+  - "https://jobs.winnipeg.ca"
+  - "https://www.manitoba.ca/govjobs"
+  - "https://www.hydro.mb.ca/careers"
+  - "https://www.wawanesa.com/careers"
+  - "https://www.canadalife.com/careers"
+
+score_thresholds:
+  push_min: 80
+  display_min: 40
+
+time_window_days: 3
+
+rate_limit:
+  min_delay: 3
+  max_delay: 10
+
+dedup:
+  enabled: true
+  similarity_threshold: 0.93
+
+reliability:
+  failure_threshold: 3
+  skip_runs: 3
+
+discovery:
+  enabled: true
+  max_queries_per_run: 3
+  num_results_per_query: 10
+  require_career_path: true
+  require_company_domain: true
+  blocked_host_keywords:
+    - "myworkdayjobs.com"
+    - "taleo.net"
+    - "greenhouse.io"
+    - "lever.co"
+    - "jobvite.com"
+    - "smartrecruiters.com"
+    - "icims.com"
+    - "workable.com"
+  blacklist_domains:
+    - "indeed.com"
+    - "linkedin.com"
+    - "glassdoor.com"
+    - "monster.com"
+    - "workopolis.com"
+    - "ziprecruiter.com"
+
+ai:
+  provider: "mock"
+  model: "claude-sonnet-4-5"
+  max_tokens: 600
+  temperature: 0.2
+  batch_size: 5
+  fallback_to_mock: true
+
+telegram:
+  enabled: false
+  bot_token: null
+  chat_id: null

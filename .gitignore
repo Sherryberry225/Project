@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Test/cache artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime logs and local outputs
+*.log
+data/scan_metrics.json
+data/performance_report.json
+data/site_health.json
+data/telegram_push_log.json
+data/jobs_latest.json
+
+# Playwright downloaded browser binaries (inside local venv by default)
+backend/.venv/Lib/site-packages/playwright/driver/package/.local-browsers/

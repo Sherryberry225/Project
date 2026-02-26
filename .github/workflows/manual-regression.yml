@@ -1,0 +1,62 @@
+name: Manual Regression
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_ats_live:
+        description: "Run ATS live baseline checks"
+        required: true
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONPATH: ${{ github.workspace }}/backend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Install Playwright Chromium
+        if: ${{ github.event.inputs.run_ats_live == 'true' }}
+        run: |
+          python -m playwright install chromium
+
+      - name: Run core test suite
+        run: |
+          pytest backend/tests -q -k "not test_ats_live_baseline"
+
+      - name: Run ATS live baseline pytest
+        if: ${{ github.event.inputs.run_ats_live == 'true' }}
+        env:
+          RUN_ATS_LIVE: "1"
+        run: |
+          pytest backend/tests/test_ats_live_baseline.py -q
+
+      - name: Run ATS live regression script
+        if: ${{ github.event.inputs.run_ats_live == 'true' }}
+        run: |
+          python backend/scripts/ats_live_regression.py
+
+      - name: Upload ATS live report
+        if: ${{ github.event.inputs.run_ats_live == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ats-live-regression-report
+          path: data/ats_live_regression_report.json
